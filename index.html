@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SafePass Attendance System</title>
+    
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav>SafePass Attendance System</nav>
+    <div class="container">
+        
+        <div class="card" id="authCard">
+            <h2>Admin Login / Signup</h2>
+            <input id="adminUser" placeholder="Username">
+            <input id="adminPass" type="password" placeholder="Password">
+            <button onclick="adminLogin()">Login</button>
+            <button class="secondary" onclick="adminSignup()">Create New Admin</button>
+        </div>
+
+        <div id="adminPanel" class="hidden">
+            
+            <div class="card">
+                <h2>Add New Student</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <input id="name" type="text" placeholder="Full Name">
+                    <input id="idno" type="text" placeholder="Student ID (Unique)">
+                    <input id="course" type="text" placeholder="Course (e.g., BSIT)">
+                    <input id="year" type="number" placeholder="Year Level">
+                </div>
+                <button onclick="addStudent()">Register Student & Generate QR</button>
+                
+                <div class="qr-box hidden" id="generatedQrBox">
+                    <h3>QR Code Ready</h3>
+                    <canvas id="qrcode"></canvas>
+                    <p id="generatedName"></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Attendance Scanner</h2>
+                <div id="reader" style="width: 100%; max-width: 500px; margin: auto;"></div>
+                <p id="scanStatus" style="text-align: center; font-weight: bold; margin-top: 10px;"></p>
+            </div>
+
+            <div class="card">
+                <h2>Attendance Logs</h2>
+                <button onclick="clearLogs()" style="width: auto; background: #ef4444; margin-bottom: 10px; font-size: 0.8rem;">Clear Logs</button>
+                <div class="table-wrapper">
+                    <table id="attendanceTable">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Registered Students</h2>
+                <div class="table-wrapper">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button class="secondary" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </div>
+</body>
+</html>

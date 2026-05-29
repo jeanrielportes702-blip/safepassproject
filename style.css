@@ -1,0 +1,389 @@
+/* =========================
+   GOOGLE FONT
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =========================
+   GLOBAL STYLE
+========================= */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(99,102,241,0.25), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(168,85,247,0.25), transparent 35%),
+        linear-gradient(135deg, #0f172a, #111827, #1e293b);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+    padding-bottom: 50px;
+}
+
+/* Floating Glow Background */
+body::before,
+body::after{
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+}
+
+body::before{
+    top: -80px;
+    left: -80px;
+    background: rgba(99,102,241,0.35);
+}
+
+body::after{
+    bottom: -100px;
+    right: -100px;
+    background: rgba(236,72,153,0.25);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav{
+    width: 100%;
+    padding: 22px;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 6px 30px rgba(0,0,0,0.35);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav span{
+    background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container{
+    width: 90%;
+    max-width: 1150px;
+    margin: 50px auto;
+}
+
+/* =========================
+   CARD DESIGN
+========================= */
+.card{
+    position: relative;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 35px;
+    margin-bottom: 35px;
+    box-shadow: 
+        0 15px 35px rgba(0,0,0,0.35),
+        inset 0 1px 1px rgba(255,255,255,0.08);
+    overflow: hidden;
+    transition: all 0.35s ease;
+}
+
+/* Animated top border */
+.card::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #6366f1, #ec4899, #8b5cf6);
+    transition: 0.6s;
+}
+
+.card:hover::before{
+    left: 0;
+}
+
+.card:hover{
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.45),
+        0 0 25px rgba(99,102,241,0.25);
+}
+
+/* =========================
+   HEADINGS
+========================= */
+h2{
+    margin-bottom: 22px;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after{
+    content: "";
+    width: 60%;
+    height: 4px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+input,
+select{
+    width: 100%;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    border: 1px solid transparent;
+    outline: none;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(6px);
+}
+
+input::placeholder{
+    color: #cbd5e1;
+}
+
+input:focus,
+select:focus{
+    border: 1px solid #8b5cf6;
+    background: rgba(255,255,255,0.14);
+    box-shadow:
+        0 0 0 4px rgba(139,92,246,0.2),
+        0 0 15px rgba(139,92,246,0.4);
+    transform: scale(1.01);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button{
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+    background-size: 200% 200%;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shine effect */
+button::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    transform: skewX(-20deg);
+}
+
+button:hover::before{
+    left: 120%;
+    transition: 0.8s;
+}
+
+button:hover{
+    transform: translateY(-3px) scale(1.02);
+    background-position: right center;
+    box-shadow: 0 10px 25px rgba(139,92,246,0.45);
+}
+
+button:active{
+    transform: scale(0.98);
+}
+
+button.secondary{
+    background: linear-gradient(135deg, #475569, #64748b);
+    margin-top: 12px;
+}
+
+button.secondary:hover{
+    box-shadow: 0 8px 22px rgba(100,116,139,0.45);
+}
+
+/* =========================
+   TABLE
+========================= */
+.table-wrapper{
+    overflow-x: auto;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+th{
+    background: linear-gradient(135deg, rgba(99,102,241,0.45), rgba(139,92,246,0.45));
+    color: #fff;
+    padding: 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+
+td{
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #e2e8f0;
+    transition: 0.2s ease;
+}
+
+tr{
+    transition: all 0.3s ease;
+}
+
+tr:hover{
+    background: rgba(255,255,255,0.06);
+    transform: scale(1.01);
+}
+
+/* =========================
+   QR BOX
+========================= */
+.qr-box{
+    margin-top: 25px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 20px;
+    border: 2px dashed rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+.qr-box::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(99,102,241,0.08),
+        rgba(236,72,153,0.08)
+    );
+    z-index: 0;
+}
+
+.qr-box *{
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+::-webkit-scrollbar{
+    width: 10px;
+}
+
+::-webkit-scrollbar-track{
+    background: #111827;
+}
+
+::-webkit-scrollbar-thumb{
+    background: linear-gradient(#6366f1, #ec4899);
+    border-radius: 20px;
+}
+
+/* =========================
+   HIDDEN
+========================= */
+.hidden{
+    display: none;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeUp{
+    from{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card{
+    animation: fadeUp 0.6s ease;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+@media(max-width: 768px){
+
+    nav{
+        font-size: 1.4rem;
+        padding: 18px;
+    }
+
+    .container{
+        width: 94%;
+    }
+
+    .card{
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    h2{
+        font-size: 1.5rem;
+    }
+
+    input,
+    select,
+    button{
+        font-size: 0.95rem;
+    }
+
+    th,
+    td{
+        padding: 12px;
+    }
+}
